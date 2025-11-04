@@ -1,32 +1,21 @@
-public class WhatsApp
+//(Usa número de telefone como destino)
+public class WhatsApp : ChannelBase
 {
-    public void EnviarMensagem(string numero, TextMessage message)
+    public override string Name => "WhatsApp";
+
+    public override void SendMessage(string numero, MessageBase message)
     {
-        public string titulo (get; set;)
-    }
-    
-    { 
-        Console.WriteLine($"Enviado mensagem de texto para o número {numero}");
-    }
+        Console.WriteLine($"[WhatsApp] Enviando mensagem para {numero}");
 
+        if (message is TextMessage txt)
+            Console.WriteLine($"Texto: {txt.Message}");
+        else if (message is PhotoMessage photo)
+            Console.WriteLine($"Foto: {photo.File} ({photo.Format})");
+        else if (message is VideoMessage video)
+            Console.WriteLine($"Vídeo: {video.File} ({video.Format}) - {video.Duration}s");
+        else if (message is FileMessage file)
+            Console.WriteLine($"Arquivo: {file.File} ({file.Format})");
 
-
-      public void EnviarMensagem(string numero, VideoMessage message)
-    {
-        Console.WriteLine($"Enviado mensagem de texto para o número {numero}");
-    }
-
-
-
-      public void EnviarMensagem(string numero, PhotoMessage message)
-    {
-        Console.WriteLine($"Enviado mensagem de texto para o número {numero}");
-    }
-    
-
-
-      public void EnviarMensagem(string numero, FileMessage message)
-    {
-        Console.WriteLine($"Enviado mensagem de texto para o número {numero}");
+        Console.WriteLine($"Data de envio: {message.SendAt}\n");
     }
 }

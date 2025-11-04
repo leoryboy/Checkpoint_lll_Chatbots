@@ -1,11 +1,11 @@
-pubçic abstract class MessageBase
+public abstract class MessageBase
 {
-    protected MessageBase (string, message)
+    protected MessageBase(string message)
     {
         Message = message;
-        SendAT = DateTime.now
+        SendAt = DateTime.Now;
     }
-    public string Message {get;}
 
-    public DateTime SendAT {get;}
+    public string Message { get; }
+    public DateTime SendAt { get; }
 }
